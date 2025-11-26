@@ -145,7 +145,7 @@ const transformToProviderRequestJSON = (
   }
 
   if (!providerConfig) {
-    throw new GatewayError(`${fn} is not supported by ${provider}`);
+    throw GatewayError.fromCode('GW_003', { fn, provider });
   }
 
   return transformUsingProviderConfig(providerConfig, params, providerOptions);

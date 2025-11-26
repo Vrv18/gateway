@@ -240,7 +240,7 @@ const BedrockAPIConfig: BedrockAPIConfigInterface = {
     const modelWithoutRegion = getBedrockModelWithoutRegion(decodedModel);
     const uriEncodedModelWithoutRegion = encodeURIComponent(modelWithoutRegion);
     if (!model && !BEDROCK_NO_MODEL_ENDPOINTS.includes(fn as endpointStrings)) {
-      throw new GatewayError('Model is required');
+      throw GatewayError.fromCode('GW_002');
     }
     let mappedFn: string = fn;
     if (stream) {
