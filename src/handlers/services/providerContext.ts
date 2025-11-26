@@ -13,7 +13,7 @@ import { GatewayError } from '../../errors/GatewayError';
 export class ProviderContext {
   constructor(private provider: string) {
     if (!Providers[provider]) {
-      throw new GatewayError(`Provider ${provider} not found`);
+      throw GatewayError.fromCode('GW_001', { provider });
     }
   }
 
